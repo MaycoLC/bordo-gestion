@@ -1,0 +1,46 @@
+{
+  // Cloudflare Workers con Static Assets: sirve la SPA (dist) y agrega
+  // cabeceras de seguridad. Detalle: docs/cloudflare.md
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bordo-gestion",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Rutas del cliente (/productos/123) devuelven index.html.
+    "not_found_handling": "single-page-application",
+    // El Worker atiende todo para poder agregar la CSP y las cabeceras.
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    // Pública: es la misma URL que recibe el navegador (VITE_SUPABASE_URL).
+    // Completala por entorno o con --var al desplegar. Sin ella, la CSP
+    // bloquea las llamadas a Supabase (falla cerrada).
+    "SUPABASE_URL": "",
+    "APP_ENV": "production"
+  },
+  // Rate limiting de /api/* (60 pedidos por minuto por IP y ruta).
+  "ratelimits": [
+    {
+      "name": "API_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
+  "env": {
+    "staging": {
+      "name": "bordo-gestion-staging",
+      // URL pública del proyecto Supabase de staging (vtrjfwdlriuymoxigdih). No es secreta.
+      "vars": { "SUPABASE_URL": "https://vtrjfwdlriuymoxigdih.supabase.co", "APP_ENV": "staging" },
+      "ratelimits": [
+        {
+          "name": "API_RATE_LIMITER",
+          "namespace_id": "1002",
+          "simple": { "limit": 60, "period": 60 }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# Dependencias y builds
+node_modules/
+dist/
+coverage/
+.wrangler/
+*.tsbuildinfo
+
+# Entorno y secretos: nunca se suben
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+
+# Credenciales generadas por scripts/demo/seed-demo-users.mjs
+.demo-credentials.json
+
+# Capturas de verificación de UI
+.ui-check/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Notas operativas y bitácora interna (no se publican)
+privado/

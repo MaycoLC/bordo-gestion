@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans/wght.css";
+
+/*
+ * Sistema de diseño · Black / Burgundy / White
+ * -------------------------------------------------------------
+ * ink      #101010  negro principal: barra lateral, títulos
+ * ink-2    #191919  negro secundario: superficies oscuras
+ * wine     #800020  bordó: identidad, acción primaria, foco
+ * wine-dk  #5B1025  bordó oscuro: hover y pressed
+ * paper    #FFFFFF  superficies de trabajo
+ * mist     #F4F4F5  fondo de la aplicación
+ * line     #E4E4E7  bordes finos
+ * graphite #27272A  texto secundario oscuro
+ * Gris #A1A1AA solo para íconos y bordes: como texto no llega a 4.5:1.
+ * Texto secundario: zinc-600 (#52525B, 7.7:1) y zinc-500 (#71717A, 4.8:1).
+ */
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #101010;
+  --color-ink-2: #191919;
+  --color-wine: #800020;
+  --color-wine-dark: #5b1025;
+  --color-wine-50: #fbf2f4;
+  --color-wine-100: #f4dde3;
+  --color-wine-200: #e7b7c3;
+  --color-mist: #f4f4f5;
+  --color-line: #e4e4e7;
+  --color-graphite: #27272a;
+
+  --color-ok: #15803d;
+  --color-ok-bg: #effaf3;
+  --color-warn: #a35200;
+  --color-warn-bg: #fff6e8;
+  --color-danger: #c11b1b;
+  --color-danger-bg: #fdf1f1;
+
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+
+  --shadow-overlay: 0 12px 32px -8px rgb(16 16 16 / 0.22), 0 2px 6px rgb(16 16 16 / 0.08);
+
+  --animate-sheet-in: sheet-in 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-fade-in: fade-in 160ms ease-out;
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes nav-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-mist text-ink antialiased;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 2px;
+  }
+  /* Sobre fondos oscuros el bordó no contrasta: foco claro. */
+  .bg-ink :focus-visible {
+    outline-color: var(--color-wine-200);
+  }
+  button, [role="button"], a, label, input, select, textarea, summary {
+    touch-action: manipulation;
+  }
+  select {
+    background-color: white;
+    color: var(--color-ink);
+  }
+  dialog::backdrop {
+    background: rgb(16 16 16 / 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Enlace que cubre toda la fila o tarjeta sin romper la semántica */
+  .stretched-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .scroll-shadow {
+    scrollbar-width: thin;
+  }
+}
+
+@media print {
+  body { background: white; }
+  .no-print, aside, header, nav { display: none !important; }
+  .print-only { display: block !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .lg\:pl-64, .lg\:pl-\[72px\] { padding-left: 0 !important; }
+}
+.print-only { display: none; }

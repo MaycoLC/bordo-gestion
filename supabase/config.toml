@@ -1,0 +1,78 @@
+# Configuración de Supabase para desarrollo local (Supabase CLI).
+# En el proyecto alojado, replicá estos valores desde el panel:
+# Authentication → Providers / Policies / Rate limits, y API settings.
+# Detalle: docs/supabase.md
+
+project_id = "bordo-gestion"
+
+[api]
+enabled = true
+port = 54321
+# Solo el esquema public se expone por la API. "private" (funciones de
+# autorización) nunca se expone.
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+# Las exportaciones del cliente paginan de a 1000 filas.
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+# No hay seed SQL: los datos demo se cargan desde la app (create_demo_organization)
+# o con scripts/demo/seed-demo-users.mjs, y se identifican con is_demo.
+enabled = false
+
+[realtime]
+enabled = true
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+# Límite global; cada bucket define el suyo en la migración 1200.
+file_size_limit = "10MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173", "http://localhost:4173", "http://localhost:8787"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+enable_anonymous_sign_ins = false
+enable_manual_linking = false
+# Igual o más estricta que src/features/auth/password.ts.
+minimum_password_length = 10
+password_requirements = "letters_digits"
+
+[auth.rate_limit]
+email_sent = 4
+sms_sent = 0
+token_refresh = 150
+sign_in_sign_ups = 30
+token_verifications = 30
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+secure_password_change = true
+max_frequency = "1m0s"
+otp_length = 8
+otp_expiry = 3600
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[functions.send-invitation]
+verify_jwt = true
